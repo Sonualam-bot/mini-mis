@@ -70,6 +70,15 @@ class Rules(unittest.TestCase):
         results, _ = reconcile([invoice(2113, 5000)], [receipt("R1", 5000), receipt("R2", 5000)], [credit("B1", 5000)])
         self.assertEqual(results.exceptions, {("tally", "R2"): ("duplicate", "Same receipt entered twice (see R1)")})
 
+    def test_new_customer_gets_the_usual_tds_rate(self):
+        known = Invoice("S1", True, "C2", "INV-1001", date(2026, 7, 1), 100000, 118000)      # paid less 2%
+        paid = Voucher("R1", False, date(2026, 7, 10), "Other", "Recd", 116000, "C2", "party")
+        new = [Invoice(f"S{n}", True, "C1", f"INV-{n}", date(2026, 7, 1), 100000 * n, 118000 * n) for n in (2, 3)]
+        both = receipt("R2", 5800)                                                           # two bills, less 2%
+        results, rates = reconcile([known] + new, [paid, both], [])
+        self.assertEqual(rates["C1"], 0.02)
+        self.assertLessEqual({("S2", "R2"), ("S3", "R2")}, self.pairs(results))
+
     def test_combined_credit_less_bank_charge(self):
         results, _ = reconcile([invoice(2113, 5000), invoice(2150, 7000)],
                                [receipt("R1", 5000), receipt("R2", 7000)], [credit("B1", 11970)])

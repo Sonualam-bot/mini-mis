@@ -30,7 +30,7 @@ def inr(value, decimals=2):
 
 st.set_page_config(page_title="Mini MIS", layout="wide")
 st.title("Monthly MIS")
-if not (folder / "mis_summary.json").exists():
+if not (folder / "mis_summary.json").exists() or not (folder / "mis.db").exists():      # mis.db is not in Git
     st.error(f"No results in '{folder}'. Run ./run --input <data> --output {folder} first.")
     st.stop()
 

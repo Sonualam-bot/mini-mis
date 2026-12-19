@@ -6,7 +6,7 @@ Links SAP invoices to Tally vouchers to bank lines, flags what does not fit, and
 
     ./run --input <folder with the three CSVs> --output <folder>
 
-Needs Python 3.9 or newer and nothing else. It writes `matches.csv`, `exceptions.csv`, `mis_summary.json` and the SQLite database `mis.db`. Running it again updates the same records and gives the same files.
+Needs Python 3.10 or newer and nothing else. It writes `matches.csv`, `exceptions.csv`, `mis_summary.json` and the SQLite database `mis.db`. Running it again updates the same records and gives the same files.
 
 Dashboard (Streamlit):
 
@@ -37,7 +37,7 @@ July agrees with the key on every link, exception and figure. The rules were wri
 
 **2. Duplicates** (`duplicates.py`). Payments typed twice are set aside so they cannot be matched to an invoice.
 
-**3. TDS** (`tds.py`). Each party's rate is learned from its own payments, choosing among 0, 0.1, 1, 2, 5 and 10%. No party's rate is hard-coded.
+**3. TDS** (`tds.py`). Each party's rate is learned from its own payments, choosing among 0, 0.1, 1, 2, 5 and 10%. A party with no clear payment yet gets the usual rate of the other customers or vendors. No party's rate is hard-coded.
 
 **4. SAP to Tally** (`invoice_matching.py`)
 
