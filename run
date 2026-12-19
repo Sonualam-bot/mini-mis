@@ -1,0 +1,4 @@
+#!/bin/sh
+# Usage: ./run --input <folder with the three CSVs> --output <folder>
+cd_dir=$(dirname "$(readlink -f "$0")")
+PYTHONPATH="$cd_dir${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m mis.cli "$@"

@@ -1,0 +1,22 @@
+source,record_id,exception_type,note
+bank,T26071700170,unmatched,Bank charge not booked in Tally
+bank,T26081200447,unmatched,Bank charge not booked in Tally
+sap,5100079539,duplicate,Same bill HEH-752 posted twice (see 5100079124): check before paying
+tally,PMT-1841,duplicate,Same payment entered twice (see PMT-1831)
+tally,PMT-1888,amount_mismatch,"Voucher says 105686.66, bank paid 105668.66"
+tally,PMT-2043,duplicate,Same payment entered twice (see PMT-2030)
+tally,PMT-2325,duplicate,Same payment entered twice (see PMT-2322)
+tally,PMT-2361,duplicate,Same payment entered twice (see PMT-2354)
+tally,PMT-2383,unmatched,Cheque 372 not cleared at the bank yet
+tally,PMT-2399,unmatched,Cheque 370 not cleared at the bank yet
+tally,PMT-2401,unmatched,Cheque 371 not cleared at the bank yet
+tally,RCT-0424,amount_mismatch,Bank credit is Rs 23.60 less than the voucher: customer's bank deducted charges
+tally,RCT-0433,amount_mismatch,Bank credit is Rs 17.70 less than the voucher: customer's bank deducted charges
+tally,RCT-0484,amount_mismatch,Combined bank credit T26081700479 is Rs 11.80 less than its 2 vouchers: customer's bank deducted charges
+tally,RCT-0485,amount_mismatch,Combined bank credit T26081700479 is Rs 11.80 less than its 2 vouchers: customer's bank deducted charges
+tally,RCT-0497,needs_review,Entered as a Receipt but the bank shows a payment (T26082100562): change it to a Payment
+tally,RCT-0530,amount_mismatch,Bank credit is Rs 29.50 less than the voucher: customer's bank deducted charges
+tally,RCT-0542,amount_mismatch,Combined bank credit T26091400789 is Rs 29.50 less than its 2 vouchers: customer's bank deducted charges
+tally,RCT-0543,amount_mismatch,Combined bank credit T26091400789 is Rs 29.50 less than its 2 vouchers: customer's bank deducted charges
+tally,RCT-0557,needs_review,"Money moved, but it is not clear which open invoice of this party it pays"
+tally,RCT-0578,unmatched,No bank line found for this voucher
